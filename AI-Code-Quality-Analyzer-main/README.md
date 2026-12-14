@@ -17,6 +17,8 @@ It also prepares AI prompts for improvement suggestions and unit-test generation
 - Identify potentially unused imports.
 - Generate code-quality reports.
 - Prepare AI-assisted improvement prompts.
+- Apply supported recommendations locally and download an improved Python
+  file without changing the uploaded original.
 - Test functionality using Python unittest.
 
 ## 3. Technologies Used
@@ -71,8 +73,11 @@ AI_Code_Quality_Analyzer/
 3. Quality Rules: Detects missing docstrings, type hints and potentially unused imports.
 4. Report Generator: Creates text-based quality reports.
 5. AI Assistant: Prepares improvement suggestions and prompts for AI-assisted code review and test generation.
-6. Logging: Records application activities and errors.
-7. Testing: Validates analyzer functionality and sample-program behaviour.
+6. Recommendation Applier: Uses Python's AST and source locations to add
+   missing docstrings and type hints, and remove unused imports. It runs
+   locally without an external API or live AI model.
+7. Logging: Records application activities and errors.
+8. Testing: Validates analyzer functionality and sample-program behaviour.
 
 ## 6. How to Run
 
@@ -122,6 +127,7 @@ The application generates:
 - AI improvement suggestion files.
 - AI prompts for code review and test generation.
 - Application log file.
+- Separately saved improved Python files from the Streamlit dashboard.
 
 ## 8. Testing Results
 

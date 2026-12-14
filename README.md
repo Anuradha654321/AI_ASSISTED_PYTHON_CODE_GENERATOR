@@ -136,6 +136,7 @@ The application generates:
 - AI prompts for code review and test generation.
 - Application log file.
 - Separately saved improved Python files from the Streamlit dashboard.
+- A plain-text copy of improved source code for easy viewing on Windows.
 
 ## 8. Testing
 

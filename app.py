@@ -649,13 +649,34 @@ if "analysis_results" in st.session_state:
         ):
             column.metric(label, value)
 
-        st.download_button(
-            "📥 Download Improved Python File",
-            data=improved_results["source_code"],
-            file_name=improved_results["filename"],
-            mime="text/x-python",
-            use_container_width=True,
-            key="download_improved_python"
+        python_download_col, text_download_col = st.columns(2)
+
+        with python_download_col:
+            st.download_button(
+                "📥 Download Improved Python File",
+                data=improved_results["source_code"],
+                file_name=improved_results["filename"],
+                mime="text/x-python",
+                use_container_width=True,
+                key="download_improved_python"
+            )
+
+        with text_download_col:
+            st.download_button(
+                "📄 Download Readable Text Copy",
+                data=improved_results["source_code"],
+                file_name=(
+                    f"{Path(improved_results['filename']).stem}.txt"
+                ),
+                mime="text/plain",
+                use_container_width=True,
+                key="download_improved_text"
+            )
+
+        st.caption(
+            "The .py download is source code. On Windows, double-clicking "
+            "it may run it in a console instead of showing the code. Use "
+            "the .txt copy to view it, or open the .py file in VS Code."
         )
 
         if improved_issues:
